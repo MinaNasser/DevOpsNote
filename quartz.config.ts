@@ -1,6 +1,5 @@
 import { QuartzConfig } from "./quartz/cfg"
 import * as Plugin from "./quartz/plugins"
-import { FixIndex } from "./quartz/plugins/emitters/fixIndex"
 
 /**
  * Quartz 4 Configuration
