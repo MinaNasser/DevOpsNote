@@ -16,7 +16,7 @@ const config: QuartzConfig = {
       provider: "plausible",
     },
     locale: "en-US",
-    baseUrl: "minanasser.github.io/DevOpsNote",
+    baseUrl: "minanasser.github.io/DevOpsNote/index.html",
     ignorePatterns: ["private", "templates", ".obsidian"],
     defaultDateType: "modified",
     theme: {
