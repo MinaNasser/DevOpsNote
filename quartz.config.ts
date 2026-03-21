@@ -1,5 +1,6 @@
 import { QuartzConfig } from "./quartz/cfg"
 import * as Plugin from "./quartz/plugins"
+import { FixIndex } from "./quartz/plugins/emitters/fixIndex"
 
 /**
  * Quartz 4 Configuration
@@ -82,12 +83,13 @@ const config: QuartzConfig = {
       Plugin.TagPage(),
       Plugin.ContentIndex({
         enableSiteMap: true,
-        enableRSS: true,
+        enableRSS: false,
       }),
       Plugin.Assets(),
       Plugin.Static(),
       Plugin.Favicon(),
       Plugin.NotFoundPage(),
+      FixIndex(),
       // Comment out CustomOgImages to speed up build time
       // Plugin.CustomOgImages(),
     ],
