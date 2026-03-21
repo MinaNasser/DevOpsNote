@@ -83,13 +83,13 @@ const config: QuartzConfig = {
       Plugin.TagPage(),
       Plugin.ContentIndex({
         enableSiteMap: true,
-        enableRSS: false,
+        enableRSS: true,
       }),
       Plugin.Assets(),
       Plugin.Static(),
       Plugin.Favicon(),
       Plugin.NotFoundPage(),
-      FixIndex(),
+      // FixIndex(),
       // Comment out CustomOgImages to speed up build time
       // Plugin.CustomOgImages(),
     ],
