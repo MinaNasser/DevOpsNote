@@ -1,24 +1,20 @@
----
-
-
-
 ## 🔹 1️⃣ Show Information
 
-+ Check Docker version
+- Check Docker version
 
-```	
+```
 
 docker --version
 
 ```
 
-+ Show detailed Docker system information:
+- Show detailed Docker system information:
 
 ```
 docker info
 ```
 
-+ Display Docker help:
+- Display Docker help:
 
 ```
 docker help
