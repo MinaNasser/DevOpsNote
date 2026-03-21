@@ -1,5 +1,4 @@
 ---
-
 longform:
 
   format: scenes
@@ -15,53 +14,24 @@ longform:
   sceneTemplate: templates/chapter.md
 
   ignoredFiles: []
-
 ---
 
-  
-
 ---
-
-  
 
 ## Topics
 
-  
-
 - [[Docker Notes]]
-
-  
 
 ## Sections
 
-  
-
-```
-
-  1-
-
-```
-
-  
-
 ### Docker
-
-  
 
 Documentation and commands for Docker.
 
-  
-
 ### Kubernetes
-
-  
 
 Kubernetes notes and examples.
 
-  
-
 ### DevOps
-
-  
 
 CI/CD and infrastructure concepts.
