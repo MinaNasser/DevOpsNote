@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><title>🐳Docker Commands</title><meta charset="utf-8"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted Grotesk:wght@400;700&amp;family=Source Sans Pro:ital,wght@0,400;0,600;1,400;1,600&amp;family=IBM Plex Mono:wght@400;600&amp;display=swap"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="Mina's Notes"/><meta property="og:title" content="🐳Docker Commands"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="🐳Docker Commands"/><meta name="twitter:description" content="🔹 1️⃣ Show Information Check Docker version docker --version Show detailed Docker system information: docker info Display Docker help: docker help 🔹 2️⃣ Working with Images List all images: docker images Pull an image from Docker Hub: docker pull nginx:tag Remove an image: docker rmi nginx:tag The..."/><meta property="og:description" content="🔹 1️⃣ Show Information Check Docker version docker --version Show detailed Docker system information: docker info Display Docker help: docker help 🔹 2️⃣ Working with Images List all images: docker images Pull an image from Docker Hub: docker pull nginx:tag Remove an image: docker rmi nginx:tag The..."/><meta property="og:image:alt" content="🔹 1️⃣ Show Information Check Docker version docker --version Show detailed Docker system information: docker info Display Docker help: docker help 🔹 2️⃣ Working with Images List all images: docker images Pull an image from Docker Hub: docker pull nginx:tag Remove an image: docker rmi nginx:tag The..."/><meta property="og:image" content="https://minanasser.github.io/DevOpsNote/static/og-image.png"/><meta property="og:image:url" content="https://minanasser.github.io/DevOpsNote/static/og-image.png"/><meta name="twitter:image" content="https://minanasser.github.io/DevOpsNote/static/og-image.png"/><meta property="og:image:type" content="image/.png"/><meta property="twitter:domain" content="minanasser.github.io/DevOpsNote"/><meta property="og:url" content="https://minanasser.github.io/DevOpsNote/Docker-Notes/🐳Docker-Commands"/><meta property="twitter:url" content="https://minanasser.github.io/DevOpsNote/Docker-Notes/🐳Docker-Commands"/><link rel="icon" href="../static/icon.png"/><meta name="description" content="🔹 1️⃣ Show Information Check Docker version docker --version Show detailed Docker system information: docker info Display Docker help: docker help 🔹 2️⃣ Working with Images List all images: docker images Pull an image from Docker Hub: docker pull nginx:tag Remove an image: docker rmi nginx:tag The..."/><meta name="generator" content="Quartz"/><link href="../index.css" rel="stylesheet" type="text/css" data-persist="true"/><style>.expand-button {
+  position: absolute;
+  display: flex;
+  float: right;
+  padding: 0.4rem;
+  margin: 0.3rem;
+  right: 0;
+  color: var(--gray);
+  border-color: var(--dark);
+  background-color: var(--light);
+  border: 1px solid;
+  border-radius: 5px;
+  opacity: 0;
+  transition: 0.2s;
+}
+.expand-button > svg {
+  fill: var(--light);
+  filter: contrast(0.3);
+}
+.expand-button:hover {
+  cursor: pointer;
+  border-color: var(--secondary);
+}
+.expand-button:focus {
+  outline: 0;
+}
+
+pre:hover > .expand-button {
+  opacity: 1;
+  transition: 0.2s;
+}
+
+#mermaid-container {
+  position: fixed;
+  contain: layout;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: none;
+  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.5);
+}
+#mermaid-container.active {
+  display: inline-block;
+}
+#mermaid-container > #mermaid-space {
+  border: 1px solid var(--lightgray);
+  background-color: var(--light);
+  border-radius: 5px;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 80vh;
+  width: 80vw;
+  overflow: hidden;
+}
+#mermaid-container > #mermaid-space > .mermaid-content {
+  position: relative;
+  transform-origin: 0 0;
+  transition: transform 0.1s ease;
+  overflow: visible;
+  min-height: 200px;
+  min-width: 200px;
+}
+#mermaid-container > #mermaid-space > .mermaid-content pre {
+  margin: 0;
+  border: none;
+}
+#mermaid-container > #mermaid-space > .mermaid-content svg {
+  max-width: none;
+  height: auto;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  background: var(--light);
+  border: 1px solid var(--lightgray);
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 2;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--lightgray);
+  background: var(--light);
+  color: var(--dark);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  font-family: var(--bodyFont);
+  transition: all 0.2s ease;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:hover {
+  background: var(--lightgray);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:active {
+  transform: translateY(1px);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:nth-child(2) {
+  width: auto;
+  padding: 0 12px;
+  font-size: 14px;
+}
+/*# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VSb290IjoiRzpcXFN0YWR5XFxEZXZPcHNOb3RlXFxxdWFydHpcXGNvbXBvbmVudHNcXHN0eWxlcyIsInNvdXJjZXMiOlsibWVybWFpZC5pbmxpbmUuc2NzcyJdLCJuYW1lcyI6W10sIm1hcHBpbmdzIjoiQUFBQTtFQUNFO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7RUFDQTs7QUFHRjtFQUNFO0VBQ0E7O0FBR0Y7RUFDRTs7O0FBS0Y7RUFDRTtFQUNBOzs7QUFJSjtFQUNFO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTs7QUFHRjtFQUNFO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7RUFDQTs7QUFHRjtFQUNFO0VBQ0E7O0FBSUo7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTs7QUFFQTtFQUNFOztBQUdGO0VBQ0U7O0FBSUY7RUFDRTtFQUNBO0VBQ0EiLCJzb3VyY2VzQ29udGVudCI6WyIuZXhwYW5kLWJ1dHRvbiB7XG4gIHBvc2l0aW9uOiBhYnNvbHV0ZTtcbiAgZGlzcGxheTogZmxleDtcbiAgZmxvYXQ6IHJpZ2h0O1xuICBwYWRkaW5nOiAwLjRyZW07XG4gIG1hcmdpbjogMC4zcmVtO1xuICByaWdodDogMDsgLy8gTk9URTogcmlnaHQgd2lsbCBiZSBzZXQgaW4gbWVybWFpZC5pbmxpbmUudHNcbiAgY29sb3I6IHZhcigtLWdyYXkpO1xuICBib3JkZXItY29sb3I6IHZhcigtLWRhcmspO1xuICBiYWNrZ3JvdW5kLWNvbG9yOiB2YXIoLS1saWdodCk7XG4gIGJvcmRlcjogMXB4IHNvbGlkO1xuICBib3JkZXItcmFkaXVzOiA1cHg7XG4gIG9wYWNpdHk6IDA7XG4gIHRyYW5zaXRpb246IDAuMnM7XG5cbiAgJiA+IHN2ZyB7XG4gICAgZmlsbDogdmFyKC0tbGlnaHQpO1xuICAgIGZpbHRlcjogY29udHJhc3QoMC4zKTtcbiAgfVxuXG4gICY6aG92ZXIge1xuICAgIGN1cnNvcjogcG9pbnRlcjtcbiAgICBib3JkZXItY29sb3I6IHZhcigtLXNlY29uZGFyeSk7XG4gIH1cblxuICAmOmZvY3VzIHtcbiAgICBvdXRsaW5lOiAwO1xuICB9XG59XG5cbnByZSB7XG4gICY6aG92ZXIgPiAuZXhwYW5kLWJ1dHRvbiB7XG4gICAgb3BhY2l0eTogMTtcbiAgICB0cmFuc2l0aW9uOiAwLjJzO1xuICB9XG59XG5cbiNtZXJtYWlkLWNvbnRhaW5lciB7XG4gIHBvc2l0aW9uOiBmaXhlZDtcbiAgY29udGFpbjogbGF5b3V0O1xuICB6LWluZGV4OiA5OTk7XG4gIGxlZnQ6IDA7XG4gIHRvcDogMDtcbiAgd2lkdGg6IDEwMHZ3O1xuICBoZWlnaHQ6IDEwMHZoO1xuICBvdmVyZmxvdzogaGlkZGVuO1xuICBkaXNwbGF5OiBub25lO1xuICBiYWNrZHJvcC1maWx0ZXI6IGJsdXIoNHB4KTtcbiAgYmFja2dyb3VuZDogcmdiYSgwLCAwLCAwLCAwLjUpO1xuXG4gICYuYWN0aXZlIHtcbiAgICBkaXNwbGF5OiBpbmxpbmUtYmxvY2s7XG4gIH1cblxuICAmID4gI21lcm1haWQtc3BhY2Uge1xuICAgIGJvcmRlcjogMXB4IHNvbGlkIHZhcigtLWxpZ2h0Z3JheSk7XG4gICAgYmFja2dyb3VuZC1jb2xvcjogdmFyKC0tbGlnaHQpO1xuICAgIGJvcmRlci1yYWRpdXM6IDVweDtcbiAgICBwb3NpdGlvbjogZml4ZWQ7XG4gICAgdG9wOiA1MCU7XG4gICAgbGVmdDogNTAlO1xuICAgIHRyYW5zZm9ybTogdHJhbnNsYXRlKC01MCUsIC01MCUpO1xuICAgIGhlaWdodDogODB2aDtcbiAgICB3aWR0aDogODB2dztcbiAgICBvdmVyZmxvdzogaGlkZGVuO1xuXG4gICAgJiA+IC5tZXJtYWlkLWNvbnRlbnQge1xuICAgICAgcG9zaXRpb246IHJlbGF0aXZlO1xuICAgICAgdHJhbnNmb3JtLW9yaWdpbjogMCAwO1xuICAgICAgdHJhbnNpdGlvbjogdHJhbnNmb3JtIDAuMXMgZWFzZTtcbiAgICAgIG92ZXJmbG93OiB2aXNpYmxlO1xuICAgICAgbWluLWhlaWdodDogMjAwcHg7XG4gICAgICBtaW4td2lkdGg6IDIwMHB4O1xuXG4gICAgICBwcmUge1xuICAgICAgICBtYXJnaW46IDA7XG4gICAgICAgIGJvcmRlcjogbm9uZTtcbiAgICAgIH1cblxuICAgICAgc3ZnIHtcbiAgICAgICAgbWF4LXdpZHRoOiBub25lO1xuICAgICAgICBoZWlnaHQ6IGF1dG87XG4gICAgICB9XG4gICAgfVxuXG4gICAgJiA+IC5tZXJtYWlkLWNvbnRyb2xzIHtcbiAgICAgIHBvc2l0aW9uOiBhYnNvbHV0ZTtcbiAgICAgIGJvdHRvbTogMjBweDtcbiAgICAgIHJpZ2h0OiAyMHB4O1xuICAgICAgZGlzcGxheTogZmxleDtcbiAgICAgIGdhcDogOHB4O1xuICAgICAgcGFkZGluZzogOHB4O1xuICAgICAgYmFja2dyb3VuZDogdmFyKC0tbGlnaHQpO1xuICAgICAgYm9yZGVyOiAxcHggc29saWQgdmFyKC0tbGlnaHRncmF5KTtcbiAgICAgIGJvcmRlci1yYWRpdXM6IDZweDtcbiAgICAgIGJveC1zaGFkb3c6IDAgMnB4IDRweCByZ2JhKDAsIDAsIDAsIDAuMSk7XG4gICAgICB6LWluZGV4OiAyO1xuXG4gICAgICAubWVybWFpZC1jb250cm9sLWJ1dHRvbiB7XG4gICAgICAgIGRpc3BsYXk6IGZsZXg7XG4gICAgICAgIGFsaWduLWl0ZW1zOiBjZW50ZXI7XG4gICAgICAgIGp1c3RpZnktY29udGVudDogY2VudGVyO1xuICAgICAgICB3aWR0aDogMzJweDtcbiAgICAgICAgaGVpZ2h0OiAzMnB4O1xuICAgICAgICBwYWRkaW5nOiAwO1xuICAgICAgICBib3JkZXI6IDFweCBzb2xpZCB2YXIoLS1saWdodGdyYXkpO1xuICAgICAgICBiYWNrZ3JvdW5kOiB2YXIoLS1saWdodCk7XG4gICAgICAgIGNvbG9yOiB2YXIoLS1kYXJrKTtcbiAgICAgICAgYm9yZGVyLXJhZGl1czogNHB4O1xuICAgICAgICBjdXJzb3I6IHBvaW50ZXI7XG4gICAgICAgIGZvbnQtc2l6ZTogMTZweDtcbiAgICAgICAgZm9udC1mYW1pbHk6IHZhcigtLWJvZHlGb250KTtcbiAgICAgICAgdHJhbnNpdGlvbjogYWxsIDAuMnMgZWFzZTtcblxuICAgICAgICAmOmhvdmVyIHtcbiAgICAgICAgICBiYWNrZ3JvdW5kOiB2YXIoLS1saWdodGdyYXkpO1xuICAgICAgICB9XG5cbiAgICAgICAgJjphY3RpdmUge1xuICAgICAgICAgIHRyYW5zZm9ybTogdHJhbnNsYXRlWSgxcHgpO1xuICAgICAgICB9XG5cbiAgICAgICAgLy8gU3R5bGUgdGhlIHJlc2V0IGJ1dHRvbiBkaWZmZXJlbnRseVxuICAgICAgICAmOm50aC1jaGlsZCgyKSB7XG4gICAgICAgICAgd2lkdGg6IGF1dG87XG4gICAgICAgICAgcGFkZGluZzogMCAxMnB4O1xuICAgICAgICAgIGZvbnQtc2l6ZTogMTRweDtcbiAgICAgICAgfVxuICAgICAgfVxuICAgIH1cbiAgfVxufVxuIl19 */</style><link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../prescript.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../static/contentIndex.json").then(data => data.json())</script></head><body data-slug="Docker-Notes/🐳Docker-Commands"><div id="quartz-root" class="page"><div id="quartz-body"><div class="left sidebar"><h2 class="page-title"><a href="..">Mina's Notes</a></h2><div class="spacer mobile-only"></div><div class="flex-component" style="flex-direction: row; flex-wrap: nowrap; gap: 1rem;"><div style="flex-grow: 1; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><div class="search"><button class="search-button"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>Search</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="Search for something" placeholder="Search for something"/><div class="search-layout" data-preview="true"></div></div></div></div></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="darkmode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="Dark mode"><title>Dark mode</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="Light mode"><title>Light mode</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="readermode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="readerIcon" fill="currentColor" stroke="currentColor" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round" width="64px" height="64px" viewBox="0 0 24 24" aria-label="Reader mode"><title>Reader mode</title><g transform="translate(-1.8, -1.8) scale(1.15, 1.2)"><path d="M8.9891247,2.5 C10.1384702,2.5 11.2209868,2.96705384 12.0049645,3.76669482 C12.7883914,2.96705384 13.8709081,2.5 15.0202536,2.5 L18.7549359,2.5 C19.1691495,2.5 19.5049359,2.83578644 19.5049359,3.25 L19.5046891,4.004 L21.2546891,4.00457396 C21.6343849,4.00457396 21.9481801,4.28672784 21.9978425,4.6528034 L22.0046891,4.75457396 L22.0046891,20.25 C22.0046891,20.6296958 21.7225353,20.943491 21.3564597,20.9931534 L21.2546891,21 L2.75468914,21 C2.37499337,21 2.06119817,20.7178461 2.01153575,20.3517706 L2.00468914,20.25 L2.00468914,4.75457396 C2.00468914,4.37487819 2.28684302,4.061083 2.65291858,4.01142057 L2.75468914,4.00457396 L4.50368914,4.004 L4.50444233,3.25 C4.50444233,2.87030423 4.78659621,2.55650904 5.15267177,2.50684662 L5.25444233,2.5 L8.9891247,2.5 Z M4.50368914,5.504 L3.50468914,5.504 L3.50468914,19.5 L10.9478955,19.4998273 C10.4513189,18.9207296 9.73864328,18.5588115 8.96709342,18.5065584 L8.77307039,18.5 L5.25444233,18.5 C4.87474657,18.5 4.56095137,18.2178461 4.51128895,17.8517706 L4.50444233,17.75 L4.50368914,5.504 Z M19.5049359,17.75 C19.5049359,18.1642136 19.1691495,18.5 18.7549359,18.5 L15.2363079,18.5 C14.3910149,18.5 13.5994408,18.8724714 13.0614828,19.4998273 L20.5046891,19.5 L20.5046891,5.504 L19.5046891,5.504 L19.5049359,17.75 Z M18.0059359,3.999 L15.0202536,4 L14.8259077,4.00692283 C13.9889509,4.06666544 13.2254227,4.50975805 12.7549359,5.212 L12.7549359,17.777 L12.7782651,17.7601316 C13.4923805,17.2719483 14.3447024,17 15.2363079,17 L18.0059359,16.999 L18.0056891,4.798 L18.0033792,4.75457396 L18.0056891,4.71 L18.0059359,3.999 Z M8.9891247,4 L6.00368914,3.999 L6.00599909,4.75457396 L6.00599909,4.75457396 L6.00368914,4.783 L6.00368914,16.999 L8.77307039,17 C9.57551536,17 10.3461406,17.2202781 11.0128313,17.6202194 L11.2536891,17.776 L11.2536891,5.211 C10.8200889,4.56369974 10.1361548,4.13636104 9.37521067,4.02745763 L9.18347055,4.00692283 L8.9891247,4 Z"></path></g></svg></button></div></div><div class="explorer" data-behavior="link" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a,b)=>!a.isFolder&amp;&amp;!b.isFolder||a.isFolder&amp;&amp;b.isFolder?a.displayName.localeCompare(b.displayName,void 0,{numeric:!0,sensitivity:\&quot;base\&quot;}):!a.isFolder&amp;&amp;b.isFolder?1:-1&quot;,&quot;filterFn&quot;:&quot;node=>node.slugSegment!==\&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;node=>node&quot;}"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-11"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>Explorer</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-11" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li><a href="#"></a></li></template><template id="template-folder"><li><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title"></span></button></div></div><div class="folder-outer"><ul class="content"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs"><div class="breadcrumb-element"><a href="../">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../Docker-Notes/">Docker Notes</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>🐳Docker Commands</a></div></nav><h1 class="article-title">🐳Docker Commands</h1><p show-comma="true" class="content-meta"><time datetime="2026-03-21T17:12:37.000Z">Mar 21, 2026</time><span>10 min read</span></p><ul class="tags"><li><a href="../tags/Health_Checks" class="internal tag-link">Health_Checks</a></li><li><a href="../tags/Container" class="internal tag-link">Container</a></li></ul></div></div><article class="popover-hint"><h2 id="-1️⃣-show-information">🔹 1️⃣ Show Information<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#-1️⃣-show-information" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li>Check Docker version</li>
+</ul>
+<pre><code>
+docker --version
+
+</code></pre>
+<ul>
+<li>Show detailed Docker system information:</li>
+</ul>
+<pre><code>docker info
+</code></pre>
+<ul>
+<li>Display Docker help:</li>
+</ul>
+<pre><code>docker help
+</code></pre>
+<hr/>
+<h2 id="-2️⃣-working-with-images">🔹 2️⃣ Working with Images<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#-2️⃣-working-with-images" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li>List all images:</li>
+</ul>
+<pre><code>docker images
+</code></pre>
+<ul>
+<li>Pull an image from Docker Hub:</li>
+</ul>
+<pre><code>docker pull nginx:tag
+</code></pre>
+<ul>
+<li>Remove an image:</li>
+</ul>
+<pre><code>docker rmi nginx:tag
+</code></pre>
+<blockquote class="callout tag" data-callout="tag">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>The tag indicates the image version, and if it is not mentioned, the latest version will be downloaded. </p></div>
+                  
+                </div>
+</blockquote>
+<ul>
+<li>Build an image from a Dockerfile :</li>
+</ul>
+<pre><code>docker build -t myapp .
+</code></pre>
+<ul>
+<li>Build with a specific tag:</li>
+</ul>
+<pre><code>docker build -t myapp:v1 .
+</code></pre>
+<hr/>
+<h2 id="-3️⃣-working-with-containers">🔹 3️⃣ Working with Containers<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#-3️⃣-working-with-containers" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li>Run a container:</li>
+</ul>
+<pre><code>docker run nginx
+</code></pre>
+<ul>
+<li>Run a container in detached mode:</li>
+</ul>
+<pre><code>docker run -d nginx
+</code></pre>
+<ul>
+<li>Run a container with port mapping:</li>
+</ul>
+<pre><code>docker run -d -p 8080:80 nginx
+</code></pre>
+<ul>
+<li>Run a container with a custom name:</li>
+</ul>
+<pre><code>docker run -d --name mynginx nginx
+</code></pre>
+<ul>
+<li>List running containers:</li>
+</ul>
+<pre><code>docker ps
+</code></pre>
+<ul>
+<li>List all containers (including stopped ones):</li>
+</ul>
+<pre><code>docker ps -a
+</code></pre>
+<ul>
+<li>Stop a container:</li>
+</ul>
+<pre><code>docker stop container_name
+</code></pre>
+<ul>
+<li>Start a stopped container:</li>
+</ul>
+<pre><code>docker start container_name
+</code></pre>
+<ul>
+<li>Remove a container:</li>
+</ul>
+<pre><code>docker rm container_name
+</code></pre>
+<ul>
+<li>Force remove a container:</li>
+</ul>
+<pre><code>docker rm -f container_name
+</code></pre>
+<hr/>
+<h2 id="-4️⃣-access-a-running-container">🔹 4️⃣ Access a Running Container<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#-4️⃣-access-a-running-container" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li>Enter a container using bash:</li>
+</ul>
+<pre><code>docker exec -it container_name bash
+</code></pre>
+<ul>
+<li>If using Alpine (sh instead of bash):</li>
+</ul>
+<pre><code>docker exec -it container_name sh
+</code></pre>
+<hr/>
+<h2 id="-5️⃣-logs">🔹 5️⃣ Logs<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#-5️⃣-logs" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li>View container logs:</li>
+</ul>
+<pre><code>docker logs container_name
+</code></pre>
+<ul>
+<li>Follow logs in real-time:</li>
+</ul>
+<pre><code>docker logs -f container_name
+</code></pre>
+<hr/>
+<h2 id="-6️⃣-volumes-management">🔹 6️⃣ Volumes Management<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#-6️⃣-volumes-management" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li>List volumes:</li>
+</ul>
+<pre><code>docker volume ls
+</code></pre>
+<ul>
+<li>Create a volume:</li>
+</ul>
+<pre><code>docker volume create myvolume
+</code></pre>
+<ul>
+<li>Remove a volume:</li>
+</ul>
+<pre><code>docker volume rm myvolume
+</code></pre>
+<hr/>
+<h2 id="-7️⃣-networks-management">🔹 7️⃣ Networks Management<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#-7️⃣-networks-management" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li>List networks:</li>
+</ul>
+<pre><code>docker network ls
+</code></pre>
+<ul>
+<li>Create a network:</li>
+</ul>
+<pre><code>docker network create mynetwork
+</code></pre>
+<ul>
+<li>Inspect a network:</li>
+</ul>
+<pre><code>docker network inspect mynetwork
+</code></pre>
+<ul>
+<li>Remove a network:</li>
+</ul>
+<pre><code>docker network rm mynetwork
+</code></pre>
+<hr/>
+<h2 id="9️⃣-system-cleanup-development--production">9️⃣ System Cleanup (Development &amp; Production)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#9️⃣-system-cleanup-development--production" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li>Remove stopped containers:</li>
+</ul>
+<pre><code>docker container prune
+</code></pre>
+<ul>
+<li>Remove unused images:</li>
+</ul>
+<pre><code>docker image prune -a
+</code></pre>
+<ul>
+<li>Full system cleanup:</li>
+</ul>
+<pre><code>docker system prune -a
+</code></pre>
+<hr/>
+<h1 id="-advanced-docker-commands-multi-stage--caching--debugging--production">🐳 Advanced Docker Commands (Multi-Stage / Caching / Debugging / Production)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#-advanced-docker-commands-multi-stage--caching--debugging--production" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<h2 id="1️⃣-multi-stage-builds">1️⃣ Multi-Stage Builds<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#1️⃣-multi-stage-builds" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<pre><code>docker build -t myapp .
+docker build -t myapp:v1 .
+docker build --target build -t myapp:build .
+docker build --no-cache -t myapp .
+docker build --build-arg ENV=production -t myapp .
+docker build --cache-from myapp:latest -t myapp:new .
+docker history myapp
+docker image inspect myapp
+</code></pre>
+<ul>
+<li>Enable BuildKit:</li>
+</ul>
+<pre><code>export DOCKER_BUILDKIT=1
+</code></pre>
+<ul>
+<li>Build with a specific stage</li>
+</ul>
+<pre><code>docker build --target build -t myapp:build .
+</code></pre>
+<ul>
+<li>Build without using cache</li>
+</ul>
+<pre><code>docker build --no-cache -t myapp .
+</code></pre>
+<ul>
+<li>Build with build arguments</li>
+</ul>
+<pre><code>docker build --build-arg ENV=production -t myapp .
+</code></pre>
+<ul>
+<li>View image build history</li>
+</ul>
+<pre><code>docker history myapp
+</code></pre>
+<ul>
+<li>Inspect image layers</li>
+</ul>
+<pre><code>docker image inspect myapp
+</code></pre>
+<hr/>
+<h2 id="2️⃣-docker-build-caching-tricks">2️⃣ Docker Build Caching Tricks<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#2️⃣-docker-build-caching-tricks" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li>Enable BuildKit (recommended)</li>
+</ul>
+<pre><code>export DOCKER_BUILDKIT=1
+</code></pre>
+<p>Or Windows:</p>
+<pre><code>set DOCKER_BUILDKIT=1
+</code></pre>
+<ul>
+<li>Build using cache from previous image</li>
+</ul>
+<pre><code>docker build --cache-from myapp:latest -t myapp:new .
+</code></pre>
+<ul>
+<li>Pull image before build to reuse cache (CI/CD trick)</li>
+</ul>
+<pre><code>docker pull myapp:latest
+</code></pre>
+<pre><code>docker build --cache-from myapp:latest -t myapp:latest .
+</code></pre>
+<ul>
+<li>Remove dangling images (unused layers)</li>
+</ul>
+<pre><code>docker image prune
+</code></pre>
+<hr/>
+<h2 id="3️⃣-container-debugging">3️⃣ Container Debugging<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#3️⃣-container-debugging" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li>View real-time container stats (CPU / RAM)</li>
+</ul>
+<pre><code>docker stats
+</code></pre>
+<ul>
+<li>Inspect container details (network, mounts, config)</li>
+</ul>
+<pre><code>docker inspect container_name
+</code></pre>
+<ul>
+<li>View container logs</li>
+</ul>
+<pre><code>docker logs container_name
+</code></pre>
+<ul>
+<li>Follow logs:</li>
+</ul>
+<pre><code>docker logs -f container_name
+</code></pre>
+<ul>
+<li>Enter running container (bash)</li>
+</ul>
+<pre><code>docker exec -it container_name bash
+</code></pre>
+<p>If Alpine:</p>
+<pre><code>docker exec -it container_name sh
+</code></pre>
+<ul>
+<li>Check container processes</li>
+</ul>
+<pre><code>docker top container_name
+</code></pre>
+<ul>
+<li>Check container resource usage</li>
+</ul>
+<pre><code>docker stats container_name
+</code></pre>
+<hr/>
+<h2 id="4️⃣-networking-advanced">4️⃣ Networking (Advanced)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#4️⃣-networking-advanced" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li>Create custom bridge network</li>
+</ul>
+<pre><code>docker network create mynetwork
+</code></pre>
+<ul>
+<li>Connect container to network</li>
+</ul>
+<pre><code>docker network connect mynetwork container_name
+</code></pre>
+<ul>
+<li>Disconnect container from network</li>
+</ul>
+<pre><code>docker network disconnect mynetwork container_name
+</code></pre>
+<ul>
+<li>Inspect network</li>
+</ul>
+<pre><code>docker network inspect mynetwork
+</code></pre>
+<hr/>
+<h2 id="5️⃣-volumes--persistent-storage">5️⃣ Volumes &amp; Persistent Storage<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#5️⃣-volumes--persistent-storage" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li>List Of Volume</li>
+</ul>
+<pre><code>docker volume ls
+</code></pre>
+<ul>
+<li>Create named volume</li>
+</ul>
+<pre><code>docker volume create myvolume
+</code></pre>
+<ul>
+<li>Remove volume</li>
+</ul>
+<pre><code>docker volume rm myvolume
+</code></pre>
+<ul>
+<li>Mount volume manually</li>
+</ul>
+<pre><code>docker run -v myvolume:/app/data myapp
+</code></pre>
+<ul>
+<li>Bind mount local folder</li>
+</ul>
+<pre><code>docker run -v $(pwd):/app myapp
+</code></pre>
+<ul>
+<li>Inspect volume</li>
+</ul>
+<pre><code>docker volume inspect myvolume
+</code></pre>
+<hr/>
+<h2 id="6️⃣-resource-limits-production-best-practice">6️⃣ Resource Limits (Production Best Practice)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#6️⃣-resource-limits-production-best-practice" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li>Limit CPU &amp; Memory</li>
+</ul>
+<pre><code>docker run -d --cpus=&quot;1.5&quot; --memory=&quot;512m&quot; myapp
+</code></pre>
+<ul>
+<li>Restart policy (important for production)</li>
+</ul>
+<pre><code>docker run -d --restart unless-stopped myapp
+</code></pre>
+<blockquote class="callout options" data-callout="options" data-callout-metadata=":">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Options</p></div>
+                  
+                </div>
+<div class="callout-content">
+<ul>
+<li><code>no</code></li>
+<li><code>always</code></li>
+<li><code>on-failure</code></li>
+<li><code>unless-stopped</code></li>
+</ul>
+</div>
+</blockquote>
+<hr/>
+<h2 id="7️⃣-security-best-practices">7️⃣ Security Best Practices<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#7️⃣-security-best-practices" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li>Run container as non-root user</li>
+</ul>
+<pre><code>docker run -u 1001 myapp
+</code></pre>
+<ul>
+<li>Remove unused capabilities</li>
+</ul>
+<pre><code>docker run --cap-drop ALL myapp
+</code></pre>
+<ul>
+<li>Read-only filesystem</li>
+</ul>
+<pre><code>docker run --read-only myapp
+</code></pre>
+<ul>
+<li>Scan image for vulnerabilities</li>
+</ul>
+<pre><code>docker scan myapp
+</code></pre>
+<hr/>
+<h2 id="8️⃣-docker-compose-advanced">8️⃣ Docker Compose (Advanced)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#8️⃣-docker-compose-advanced" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li>Start Services</li>
+</ul>
+<pre><code>docker compose up
+</code></pre>
+<blockquote class="callout note" data-callout="note">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Starts all services defined in the <code>docker-compose.yml</code> file.</p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Runs in the foreground (you see logs in the terminal).</p>
+</div>
+</blockquote>
+<pre><code>docker compose up -d
+</code></pre>
+<ul>
+<li>Starts all services in <strong>detached mode</strong> (runs in the background).</li>
+</ul>
+<pre><code>docker compose up --build
+</code></pre>
+<blockquote class="callout note" data-callout="note">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Builds images before starting the containers (useful after code changes). </p></div>
+                  
+                </div>
+</blockquote>
+<ul>
+<li>Stop Services</li>
+</ul>
+<pre><code>docker compose down
+</code></pre>
+<blockquote class="callout note" data-callout="note">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Stops and removes containers, networks, and default volumes created by <code>up</code>.</p></div>
+                  
+                </div>
+</blockquote>
+<ul>
+<li>Check Status</li>
+</ul>
+<pre><code>docker compose ps
+</code></pre>
+<blockquote class="callout note" data-callout="note">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Lists running services and their status. </p></div>
+                  
+                </div>
+</blockquote>
+<ul>
+<li>Logs</li>
+</ul>
+<pre><code>docker compose logs -f
+</code></pre>
+<blockquote class="callout note" data-callout="note">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Shows real-time logs for all services ( <code>-f</code> = follow).</p></div>
+                  
+                </div>
+</blockquote>
+<ul>
+<li>log specific service</li>
+</ul>
+<pre><code>docker compose logs backend
+</code></pre>
+<blockquote class="callout note" data-callout="note">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Shows logs for a specific service (backend only). </p></div>
+                  
+                </div>
+</blockquote>
+<ul>
+<li>Rebuild specific service</li>
+</ul>
+<pre><code>docker compose build backend
+</code></pre>
+<blockquote class="callout note" data-callout="note">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Rebuilds only the <strong>backend</strong> service.</p></div>
+                  
+                </div>
+</blockquote>
+<pre><code>docker compose build
+</code></pre>
+<blockquote class="callout note" data-callout="note">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Builds all services that have a <code>build</code> configuration.</p></div>
+                  
+                </div>
+</blockquote>
+<ul>
+<li>Restart specific service</li>
+</ul>
+<pre><code>docker compose restart nginx
+</code></pre>
+<blockquote class="callout note" data-callout="note">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Restarts only the <strong>nginx</strong> service container.</p></div>
+                  
+                </div>
+</blockquote>
+<ul>
+<li>Scale service (Load balancing trick)</li>
+</ul>
+<pre><code>docker compose up --scale backend=3
+</code></pre>
+<blockquote class="callout note" data-callout="note">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>NOTE</p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Runs 3 instances of the <strong>backend</strong> service.<br/>
+Useful for load balancing and horizontal scaling.</p>
+</div>
+</blockquote>
+<ul>
+<li>Run one-off command inside service</li>
+</ul>
+<pre><code>docker compose run backend bash
+</code></pre>
+<blockquote class="callout note" data-callout="note">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>NOTE</p></div>
+                  
+                </div>
+<div class="callout-content">
+<ul>
+<li>Runs a temporary container for the <strong>backend</strong> service and opens a bash shell inside it.</li>
+<li>Useful for debugging or running manual commands.</li>
+</ul>
+</div>
+</blockquote>
+<ul>
+<li>View logs per service</li>
+</ul>
+<pre><code>docker compose logs backend
+</code></pre>
+<hr/>
+<h2 id="9️⃣-production-image-optimization">9️⃣ Production Image Optimization<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#9️⃣-production-image-optimization" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li>Use slim base image</li>
+</ul>
+<h6 id="example">Example:<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#example" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h6>
+<pre><code>FROM mcr.microsoft.com/dotnet/aspnet:8.0-alpine
+</code></pre>
+<ul>
+<li>Reduce image size</li>
+</ul>
+<pre><code>docker image ls
+</code></pre>
+<ul>
+<li>Remove everything unused</li>
+</ul>
+<pre><code>docker system prune -a --volumes
+</code></pre>
+<hr/>
+<h2 id="-tagging--pushing-cicd-flow">🔟 Tagging &amp; Pushing (CI/CD Flow)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#-tagging--pushing-cicd-flow" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li>Tag image</li>
+</ul>
+<pre><code>docker tag myapp:latest mydockerhubuser/myapp:v1
+</code></pre>
+<ul>
+<li>Login to Docker Hub</li>
+</ul>
+<pre><code>docker login
+</code></pre>
+<ul>
+<li>Push image</li>
+</ul>
+<pre><code>docker push mydockerhubuser/myapp:v1
+</code></pre>
+<hr/>
+<h1 id="-advanced-production--debugging-tricks">🔹 Advanced Production &amp; Debugging Tricks<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#-advanced-production--debugging-tricks" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<ul>
+<li>Difference Between <code>stop</code> and <code>down</code></li>
+</ul>
+<pre><code>docker compose stop
+docker compose down
+</code></pre>
+<blockquote class="callout note" data-callout="note">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>NOTE</p></div>
+                  
+                </div>
+<div class="callout-content">
+<p><strong>docker compose stop</strong><br/>
+Stops running containers without removing them.</p>
+</div>
+</blockquote>
+<blockquote class="callout note" data-callout="note">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>NOTE</p></div>
+                  
+                </div>
+<div class="callout-content">
+<p><strong>docker compose down</strong><br/>
+Stops and removes containers, networks, and default volumes created by <code>up</code>.</p>
+</div>
+</blockquote>
+<ul>
+<li>View Last Logs (Production Debugging)</li>
+</ul>
+<pre><code>docker logs --tail 50 container_name
+</code></pre>
+<blockquote class="callout note" data-callout="note">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Shows only the last 50 lines of logs (useful in production environments). </p></div>
+                  
+                </div>
+</blockquote>
+<ul>
+<li>Copy Files Between Host and Container</li>
+</ul>
+<pre><code>docker cp container_name:/app/file.txt .
+docker cp localfile.txt container_name:/app/
+</code></pre>
+<blockquote class="callout note" data-callout="note">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Copy files from container to host and vice versa. </p></div>
+                  
+                </div>
+</blockquote>
+<ul>
+<li>Environment Variables</li>
+</ul>
+<pre><code>docker run -e ENV=production myapp
+docker compose --env-file .env up
+</code></pre>
+<blockquote class="callout note" data-callout="note">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Pass environment variables to containers. </p></div>
+                  
+                </div>
+</blockquote>
+<p><a href=".././tags/Health_Checks" class="tag-link internal alias" data-slug="tags/Health_Checks">Health_Checks</a></p>
+<pre><code>HEALTHCHECK CMD curl --fail http://localhost:80 || exit 1
+</code></pre>
+<blockquote class="callout note" data-callout="note">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Allows Docker to monitor container health status. </p></div>
+                  
+                </div>
+</blockquote>
+<ul>
+<li>Limit Container Logs Size (Production)</li>
+</ul>
+<pre><code>docker run --log-opt max-size=10m --log-opt max-file=3 myapp
+</code></pre>
+<blockquote class="callout note" data-callout="note">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Prevents logs from consuming too much disk space. </p></div>
+                  
+                </div>
+</blockquote>
+<ul>
+<li>Inspect Running Processes Inside Container</li>
+</ul>
+<pre><code>docker exec -it container_name ps aux
+</code></pre>
+<blockquote class="callout note" data-callout="note">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>View running processes inside a container. </p></div>
+                  
+                </div>
+</blockquote>
+<ul>
+<li>Remove Everything (Full Cleanup)</li>
+</ul>
+<pre><code>docker system prune -a --volumes
+</code></pre>
+<blockquote class="callout note" data-callout="note">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>> Removes all unused containers, images, networks, and volumes. </p></div>
+                  
+                </div>
+</blockquote>
+<ul>
+<li>Docker Context (Working with Remote Servers)</li>
+</ul>
+<pre><code>docker context ls
+docker context use mycontext
+</code></pre>
+<blockquote class="callout note" data-callout="note">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>> Manage multiple Docker environments (local, remote, cloud). </p></div>
+                  
+                </div>
+</blockquote>
+<ul>
+<li>Export / Import Docker Image</li>
+</ul>
+<pre><code>docker save myapp > myapp.tar
+docker load &lt; myapp.tar
+</code></pre>
+<blockquote class="callout note" data-callout="note">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>> Useful for offline image transfer. </p></div>
+                  
+                </div>
+</blockquote>
+<ul>
+<li>Docker Compose Override File</li>
+</ul>
+<blockquote class="callout note" data-callout="note">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>NOTE</p></div>
+                  
+                </div>
+<div class="callout-content">
+<ul>
+<li><code>docker-compose.override.yml</code></li>
+<li>Allows environment-specific configuration (development vs production).</li>
+</ul>
+</div>
+</blockquote>
+<ul>
+<li>Restart Policies (Compose)</li>
+</ul>
+<pre><code>restart: unless-stopped
+</code></pre>
+<blockquote class="callout note" data-callout="note">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>> Ensures containers restart automatically in production. </p></div>
+                  
+                </div>
+</blockquote>
+<ul>
+<li><a href=".././tags/Container" class="tag-link internal alias" data-slug="tags/Container">Container</a> Resource Monitoring</li>
+</ul>
+<pre><code>docker stats container_name
+</code></pre>
+<blockquote class="callout note" data-callout="note">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Monitor CPU and memory usage in real-time. </p></div>
+                  
+                </div>
+</blockquote>
+<h1 id="-docker-compose--development-vs-production">🔹# Docker Compose – Development vs Production<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#-docker-compose--development-vs-production" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<p>This note explains the differences between <strong>Development</strong> and <strong>Production</strong> configurations using <strong>Docker Compose</strong> in a multi-service application architecture.</p>
+<blockquote class="callout note" data-callout="note">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>The stack contains: </p></div>
+                  
+                </div>
+<div class="callout-content">
+<ul>
+<li><strong>Frontend</strong> → served by <strong>NGINX</strong></li>
+<li><strong>Backend API</strong></li>
+<li><strong>Database</strong> → <strong>PostgreSQL</strong></li>
+</ul>
+</div>
+</blockquote>
+<hr/>
+<h1 id="development-environment">Development Environment<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#development-environment" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<blockquote class="callout note" data-callout="note">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>The <strong>development environment</strong> is optimized for:</p></div>
+                  
+                </div>
+<div class="callout-content">
+<ul>
+<li>Fast iteration</li>
+<li>Easy debugging</li>
+<li>Local development</li>
+<li>Developer productivity</li>
+</ul>
+</div>
+</blockquote>
+<p>The focus is <strong>flexibility</strong>, not strict security or resource optimization.</p>
+<hr/>
+<h1 id="key-characteristics-of-development-setup">Key Characteristics of Development Setup<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#key-characteristics-of-development-setup" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<h2 id="1-port-mapping">1. Port Mapping<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#1-port-mapping" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>Ports are exposed so the developer can access services directly from the host machine.</p>
+<p>Example:</p>
+<p>ports:</p>
+<ul>
+<li>“3001:3001”</li>
+</ul>
+<p>Meaning:</p>
+<p>Host Machine : 3001<br/>
+Container : 3001</p>
+<blockquote class="callout note" data-callout="note">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Benefits: </p></div>
+                  
+                </div>
+<div class="callout-content">
+<ul>
+<li>Access API using browser or Postman</li>
+<li>Easy debugging</li>
+<li>Direct testing of services</li>
+</ul>
+</div>
+</blockquote>
+<hr/>
+<h1 id="2-writable-volumes-bind-mounts">2. Writable Volumes (Bind Mounts)<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#2-writable-volumes-bind-mounts" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<p>Example:</p>
+<pre><code>volumes:
+  - ./frontend:/usr/share/nginx/html
+</code></pre>
+<p>This is called a <strong>bind mount</strong>.</p>
+<p>Meaning:</p>
+<p>Host Folder <span>→</span> Container Folder</p>
+<blockquote class="callout note" data-callout="note">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>Benefits: </p></div>
+                  
+                </div>
+<div class="callout-content">
+<ul>
+<li>Any code change on the host is immediately reflected inside the container.</li>
+<li>No need to rebuild images frequently.</li>
+<li>Ideal for frontend development.</li>
+</ul>
+</div>
+</blockquote>
+<p>Example workflow:</p>
+<p>Edit file <span>→</span> Save <span>→</span> Browser refresh <span>→</span> Changes visible</p>
+<hr/>
+<h1 id="3-environment-variables-inside-compose">3. Environment Variables Inside Compose<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#3-environment-variables-inside-compose" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<p>In development, environment variables are often defined directly in the compose file.</p>
+<p>Example:</p>
+<p>environment:</p>
+<ul>
+<li>PORT=3001</li>
+<li>DATABASE_URL=postgresql://app:secret@db:5432/myapp</li>
+</ul>
+<p>Advantages:</p>
+<ul>
+<li>
+<p>Easy configuration</p>
+</li>
+<li>
+<p>Quick setup for local development</p>
+</li>
+<li>
+<p>No external secret management required</p>
+</li>
+</ul>
+<p>Disadvantages:</p>
+<ul>
+<li>Not secure for production environments</li>
+</ul>
+<hr/>
+<h1 id="4-simple-database-image">4. Simple Database Image<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#4-simple-database-image" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<p>Example:</p>
+<p>image: postgres:15</p>
+<p>This pulls an official image from <strong>Docker Hub</strong>.</p>
+<p>Reasons:</p>
+<ul>
+<li>Stable</li>
+<li>Easy to use</li>
+<li>No custom configuration required</li>
+</ul>
+<hr/>
+<h1 id="5-initialization-scripts">5. Initialization Scripts<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#5-initialization-scripts" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<p>Example:</p>
+<ul>
+<li>./backend/init.sql:/docker-entrypoint-initdb.d/init.sql</li>
+</ul>
+<p>Purpose:</p>
+<p>Automatically initialize the database when the container starts.</p>
+<p>Typical use cases:</p>
+<ul>
+<li>Create tables</li>
+<li>Insert seed data</li>
+<li>Setup initial schema</li>
+</ul>
+<hr/>
+<h1 id="6-health-checks">6. Health Checks<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#6-health-checks" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<p>Example:</p>
+<p>healthcheck:<br/>
+test: [“CMD”, “wget”, “-q”, “-O-”, “http://localhost:3001/api/health”]<br/>
+interval: 30s<br/>
+timeout: 30s<br/>
+retries: 5</p>
+<p>Purpose:</p>
+<p>Check whether the container is functioning properly.</p>
+<p>Benefits:</p>
+<ul>
+<li>Detect unhealthy services</li>
+<li>Helps orchestration tools manage containers</li>
+</ul>
+<hr/>
+<h1 id="7-multiple-networks">7. Multiple Networks<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#7-multiple-networks" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<p>Example:</p>
+<p>networks:</p>
+<ul>
+<li>frontend-net</li>
+<li>backend-net</li>
+</ul>
+<p>Architecture:</p>
+<p>Frontend <span>←</span>> Backend (frontend-net)</p>
+<p>Backend <span>←</span>> Database (backend-net)</p>
+<p>Benefits:</p>
+<ul>
+<li>
+<p>Network isolation</p>
+</li>
+<li>
+<p>Better architecture separation</p>
+</li>
+</ul>
+<hr/>
+<h1 id="production-environment">Production Environment<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#production-environment" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<p>The <strong>production environment</strong> is optimized for:</p>
+<ul>
+<li>Security</li>
+<li>Stability</li>
+<li>Performance</li>
+<li>Scalability</li>
+</ul>
+<p>The focus is <strong>reliability and safety</strong> rather than convenience.</p>
+<hr/>
+<h1 id="key-characteristics-of-production-setup">Key Characteristics of Production Setup<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#key-characteristics-of-production-setup" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<h2 id="1-read-only-volumes">1. Read-Only Volumes<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#1-read-only-volumes" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>Example:</p>
+<p>volumes:</p>
+<ul>
+<li>./frontend:/usr/share/nginx/html:ro</li>
+</ul>
+<p><code>:ro</code> means <strong>read-only</strong>.</p>
+<p>Benefits:</p>
+<ul>
+<li>Prevents modification of container files</li>
+<li>Improves security</li>
+<li>Protects application assets</li>
+</ul>
+<hr/>
+<h1 id="2-internal-services-are-not-exposed">2. Internal Services Are Not Exposed<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#2-internal-services-are-not-exposed" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<p>Example removed in production:</p>
+<p>ports:</p>
+<ul>
+<li>“3001:3001”</li>
+</ul>
+<p>Reason:</p>
+<p>Backend services should only be accessible <strong>inside the Docker network</strong>.</p>
+<p>Architecture:</p>
+<p>User → Nginx → Backend → Database</p>
+<p>Only the <strong>frontend service exposes port 80</strong>.</p>
+<hr/>
+<h1 id="3-resource-limits">3. Resource Limits<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#3-resource-limits" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<p>Example:</p>
+<p>deploy:<br/>
+resources:<br/>
+limits:<br/>
+cpus: “0.5”<br/>
+memory: 256M</p>
+<p>Purpose:</p>
+<p>Prevent containers from consuming unlimited system resources.</p>
+<p>Benefits:</p>
+<ul>
+<li>Better system stability</li>
+<li>Prevents container resource abuse</li>
+<li>Predictable performance</li>
+</ul>
+<hr/>
+<h1 id="4-security-capabilities">4. Security Capabilities<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#4-security-capabilities" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<p>Example:</p>
+<p>cap_drop:</p>
+<ul>
+<li>ALL</li>
+</ul>
+<p>Linux containers run with capabilities.</p>
+<p>Dropping capabilities reduces attack surface.</p>
+<p>Example of added capabilities:</p>
+<p>NET_ADMIN<br/>
+NET_RAW<br/>
+SYS_TIME</p>
+<p>These control networking and system operations.</p>
+<p>Best practice:</p>
+<p>Drop everything and add only what you need.</p>
+<hr/>
+<h1 id="5-secrets-management">5. Secrets Management<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#5-secrets-management" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<p>Example:</p>
+<p>secrets:<br/>
+db_password:<br/>
+file: ./secrets/db_password.txt</p>
+<p>Why use secrets?</p>
+<p>Sensitive data should <strong>never be stored in plain text inside compose files</strong>.</p>
+<p>Secrets may include:</p>
+<ul>
+<li>Database passwords</li>
+<li>API tokens</li>
+<li>Encryption keys</li>
+</ul>
+<hr/>
+<h1 id="6-custom-database-images">6. Custom Database Images<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#6-custom-database-images" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<p>Example:</p>
+<p>dhi.io/postgres:18-alpine3.22-dev</p>
+<p>Companies often maintain <strong>custom images</strong> with:</p>
+<ul>
+<li>Performance tuning</li>
+<li>Security patches</li>
+<li>Monitoring tools</li>
+<li>Company standards</li>
+</ul>
+<hr/>
+<h1 id="7-horizontal-scaling">7. Horizontal Scaling<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#7-horizontal-scaling" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<p>Example:</p>
+<p>replicas: 10</p>
+<p>Meaning:</p>
+<p>Run <strong>10 backend containers simultaneously</strong>.</p>
+<p>Benefits:</p>
+<ul>
+<li>Load balancing</li>
+<li>High availability</li>
+<li>Better performance under heavy traffic</li>
+</ul>
+<p>Architecture example:</p>
+<p>Nginx<br/>
+│<br/>
+├── Backend 1<br/>
+├── Backend 2<br/>
+├── Backend 3<br/>
+├── Backend 4<br/>
+└── Backend N</p>
+<hr/>
+<h1 id="development-vs-production-comparison">Development vs Production Comparison<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#development-vs-production-comparison" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>Feature</th><th>Development</th><th>Production</th></tr></thead><tbody><tr><td>Ports</td><td>Exposed</td><td>Limited</td></tr><tr><td>Volumes</td><td>Writable</td><td>Read-only</td></tr><tr><td>Security</td><td>Minimal</td><td>Hardened</td></tr><tr><td>Secrets</td><td>Environment variables</td><td>Docker secrets</td></tr><tr><td>Resources</td><td>Unlimited</td><td>Limited</td></tr><tr><td>Scaling</td><td>Single container</td><td>Multiple replicas</td></tr><tr><td>Images</td><td>Official images</td><td>Custom optimized images</td></tr></tbody></table></div>
+<hr/>
+<h1 id="typical-workflow">Typical Workflow<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#typical-workflow" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<p>Development:</p>
+<p>docker compose -f docker-compose-dev.yml up</p>
+<p>Production:</p>
+<p>docker compose -f docker-compose-prod.yml up -d</p>
+<hr/>
+<p>💡 <strong>Pro DevOps Tip</strong></p>
+<p>In real projects we often organize files like this:</p>
+<p>docker-compose.yml<br/>
+docker-compose.dev.yml<br/>
+docker-compose.prod.yml</p>
+<p>And run them using <strong>override configuration</strong>.</p>
+<pre><code>User
+ │
+Nginx
+ │
+Backend API
+ │
+PostgreSQL
+</code></pre>
+<p></p><blockquote class="transclude" data-url="List.base" data-block data-embed-alias="undefined"><a href="../List.base" class="transclude-inner internal alias" data-slug="List.base">Transclude of List.base</a></blockquote><p></p></article><hr/><div class="page-footer"></div></div><div class="right sidebar"><div class="graph"><h3>Graph View</h3><div class="graph-outer"><div class="graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:1,&quot;scale&quot;:1.1,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.3,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:false,&quot;enableRadial&quot;:false}"></div><button class="global-graph-icon" aria-label="Global Graph"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 55 55" fill="currentColor" xml:space="preserve"><path d="M49,0c-3.309,0-6,2.691-6,6c0,1.035,0.263,2.009,0.726,2.86l-9.829,9.829C32.542,17.634,30.846,17,29,17
+                s-3.542,0.634-4.898,1.688l-7.669-7.669C16.785,10.424,17,9.74,17,9c0-2.206-1.794-4-4-4S9,6.794,9,9s1.794,4,4,4
+                c0.74,0,1.424-0.215,2.019-0.567l7.669,7.669C21.634,21.458,21,23.154,21,25s0.634,3.542,1.688,4.897L10.024,42.562
+                C8.958,41.595,7.549,41,6,41c-3.309,0-6,2.691-6,6s2.691,6,6,6s6-2.691,6-6c0-1.035-0.263-2.009-0.726-2.86l12.829-12.829
+                c1.106,0.86,2.44,1.436,3.898,1.619v10.16c-2.833,0.478-5,2.942-5,5.91c0,3.309,2.691,6,6,6s6-2.691,6-6c0-2.967-2.167-5.431-5-5.91
+                v-10.16c1.458-0.183,2.792-0.759,3.898-1.619l7.669,7.669C41.215,39.576,41,40.26,41,41c0,2.206,1.794,4,4,4s4-1.794,4-4
+                s-1.794-4-4-4c-0.74,0-1.424,0.215-2.019,0.567l-7.669-7.669C36.366,28.542,37,26.846,37,25s-0.634-3.542-1.688-4.897l9.665-9.665
+                C46.042,11.405,47.451,12,49,12c3.309,0,6-2.691,6-6S52.309,0,49,0z M11,9c0-1.103,0.897-2,2-2s2,0.897,2,2s-0.897,2-2,2
+                S11,10.103,11,9z M6,51c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S8.206,51,6,51z M33,49c0,2.206-1.794,4-4,4s-4-1.794-4-4
+                s1.794-4,4-4S33,46.794,33,49z M29,31c-3.309,0-6-2.691-6-6s2.691-6,6-6s6,2.691,6,6S32.309,31,29,31z M47,41c0,1.103-0.897,2-2,2
+                s-2-0.897-2-2s0.897-2,2-2S47,39.897,47,41z M49,10c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S51.206,10,49,10z"></path></svg></button></div><div class="global-graph-outer"><div class="global-graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:-1,&quot;scale&quot;:0.9,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.2,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:true,&quot;enableRadial&quot;:true}"></div></div></div><div class="toc desktop-only"><button type="button" class="toc-header" aria-controls="toc-1" aria-expanded="true"><h3>Table of Contents</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul id="list-1" class="toc-content overflow"><li class="depth-1"><a href="#-1️⃣-show-information" data-for="-1️⃣-show-information">🔹 1️⃣ Show Information</a></li><li class="depth-1"><a href="#-2️⃣-working-with-images" data-for="-2️⃣-working-with-images">🔹 2️⃣ Working with Images</a></li><li class="depth-1"><a href="#-3️⃣-working-with-containers" data-for="-3️⃣-working-with-containers">🔹 3️⃣ Working with Containers</a></li><li class="depth-1"><a href="#-4️⃣-access-a-running-container" data-for="-4️⃣-access-a-running-container">🔹 4️⃣ Access a Running Container</a></li><li class="depth-1"><a href="#-5️⃣-logs" data-for="-5️⃣-logs">🔹 5️⃣ Logs</a></li><li class="depth-1"><a href="#-6️⃣-volumes-management" data-for="-6️⃣-volumes-management">🔹 6️⃣ Volumes Management</a></li><li class="depth-1"><a href="#-7️⃣-networks-management" data-for="-7️⃣-networks-management">🔹 7️⃣ Networks Management</a></li><li class="depth-1"><a href="#9️⃣-system-cleanup-development--production" data-for="9️⃣-system-cleanup-development--production">9️⃣ System Cleanup (Development &amp; Production)</a></li><li class="depth-0"><a href="#-advanced-docker-commands-multi-stage--caching--debugging--production" data-for="-advanced-docker-commands-multi-stage--caching--debugging--production">🐳 Advanced Docker Commands (Multi-Stage / Caching / Debugging / Production)</a></li><li class="depth-1"><a href="#1️⃣-multi-stage-builds" data-for="1️⃣-multi-stage-builds">1️⃣ Multi-Stage Builds</a></li><li class="depth-1"><a href="#2️⃣-docker-build-caching-tricks" data-for="2️⃣-docker-build-caching-tricks">2️⃣ Docker Build Caching Tricks</a></li><li class="depth-1"><a href="#3️⃣-container-debugging" data-for="3️⃣-container-debugging">3️⃣ Container Debugging</a></li><li class="depth-1"><a href="#4️⃣-networking-advanced" data-for="4️⃣-networking-advanced">4️⃣ Networking (Advanced)</a></li><li class="depth-1"><a href="#5️⃣-volumes--persistent-storage" data-for="5️⃣-volumes--persistent-storage">5️⃣ Volumes &amp; Persistent Storage</a></li><li class="depth-1"><a href="#6️⃣-resource-limits-production-best-practice" data-for="6️⃣-resource-limits-production-best-practice">6️⃣ Resource Limits (Production Best Practice)</a></li><li class="depth-1"><a href="#7️⃣-security-best-practices" data-for="7️⃣-security-best-practices">7️⃣ Security Best Practices</a></li><li class="depth-1"><a href="#8️⃣-docker-compose-advanced" data-for="8️⃣-docker-compose-advanced">8️⃣ Docker Compose (Advanced)</a></li><li class="depth-1"><a href="#9️⃣-production-image-optimization" data-for="9️⃣-production-image-optimization">9️⃣ Production Image Optimization</a></li><li class="depth-1"><a href="#-tagging--pushing-cicd-flow" data-for="-tagging--pushing-cicd-flow">🔟 Tagging &amp; Pushing (CI/CD Flow)</a></li><li class="depth-0"><a href="#-advanced-production--debugging-tricks" data-for="-advanced-production--debugging-tricks">🔹 Advanced Production &amp; Debugging Tricks</a></li><li class="depth-0"><a href="#-docker-compose--development-vs-production" data-for="-docker-compose--development-vs-production">🔹# Docker Compose – Development vs Production</a></li><li class="depth-0"><a href="#development-environment" data-for="development-environment">Development Environment</a></li><li class="depth-0"><a href="#key-characteristics-of-development-setup" data-for="key-characteristics-of-development-setup">Key Characteristics of Development Setup</a></li><li class="depth-1"><a href="#1-port-mapping" data-for="1-port-mapping">1. Port Mapping</a></li><li class="depth-0"><a href="#2-writable-volumes-bind-mounts" data-for="2-writable-volumes-bind-mounts">2. Writable Volumes (Bind Mounts)</a></li><li class="depth-0"><a href="#3-environment-variables-inside-compose" data-for="3-environment-variables-inside-compose">3. Environment Variables Inside Compose</a></li><li class="depth-0"><a href="#4-simple-database-image" data-for="4-simple-database-image">4. Simple Database Image</a></li><li class="depth-0"><a href="#5-initialization-scripts" data-for="5-initialization-scripts">5. Initialization Scripts</a></li><li class="depth-0"><a href="#6-health-checks" data-for="6-health-checks">6. Health Checks</a></li><li class="depth-0"><a href="#7-multiple-networks" data-for="7-multiple-networks">7. Multiple Networks</a></li><li class="depth-0"><a href="#production-environment" data-for="production-environment">Production Environment</a></li><li class="depth-0"><a href="#key-characteristics-of-production-setup" data-for="key-characteristics-of-production-setup">Key Characteristics of Production Setup</a></li><li class="depth-1"><a href="#1-read-only-volumes" data-for="1-read-only-volumes">1. Read-Only Volumes</a></li><li class="depth-0"><a href="#2-internal-services-are-not-exposed" data-for="2-internal-services-are-not-exposed">2. Internal Services Are Not Exposed</a></li><li class="depth-0"><a href="#3-resource-limits" data-for="3-resource-limits">3. Resource Limits</a></li><li class="depth-0"><a href="#4-security-capabilities" data-for="4-security-capabilities">4. Security Capabilities</a></li><li class="depth-0"><a href="#5-secrets-management" data-for="5-secrets-management">5. Secrets Management</a></li><li class="depth-0"><a href="#6-custom-database-images" data-for="6-custom-database-images">6. Custom Database Images</a></li><li class="depth-0"><a href="#7-horizontal-scaling" data-for="7-horizontal-scaling">7. Horizontal Scaling</a></li><li class="depth-0"><a href="#development-vs-production-comparison" data-for="development-vs-production-comparison">Development vs Production Comparison</a></li><li class="depth-0"><a href="#typical-workflow" data-for="typical-workflow">Typical Workflow</a></li><li class="overflow-end"></li></ul></div><div class="backlinks"><h3>Backlinks</h3><ul id="list-2" class="overflow"><li><a href="../Docker-Notes/0--Docker" class="internal">0- Docker</a></li><li><a href="../Docker-Notes/" class="internal">index</a></li><li class="overflow-end"></li></ul></div></div><footer class><p>Created with <a href="https://quartz.jzhao.xyz/">Quartz v4.5.2</a> © 2026</p><ul><li><a href="https://github.com/jackyzha0/quartz">GitHub</a></li><li><a href="https://discord.gg/cRFFHYye7t">Discord Community</a></li></ul></footer></div></div></body><script type="application/javascript" data-persist="true">function n(){let t=this.parentElement;t.classList.toggle("is-collapsed");let e=t.getElementsByClassName("callout-content")[0];if(!e)return;let l=t.classList.contains("is-collapsed");e.style.gridTemplateRows=l?"0fr":"1fr"}function c(){let t=document.getElementsByClassName("callout is-collapsible");for(let e of t){let l=e.getElementsByClassName("callout-title")[0],s=e.getElementsByClassName("callout-content")[0];if(!l||!s)continue;l.addEventListener("click",n),window.addCleanup(()=>l.removeEventListener("click",n));let o=e.classList.contains("is-collapsed");s.style.gridTemplateRows=o?"0fr":"1fr"}}document.addEventListener("nav",c);
+</script><script type="module" data-persist="true">function E(a,e){if(!a)return;function t(o){o.target===this&&(o.preventDefault(),o.stopPropagation(),e())}function n(o){o.key.startsWith("Esc")&&(o.preventDefault(),e())}a?.addEventListener("click",t),window.addCleanup(()=>a?.removeEventListener("click",t)),document.addEventListener("keydown",n),window.addCleanup(()=>document.removeEventListener("keydown",n))}function f(a){for(;a.firstChild;)a.removeChild(a.firstChild)}var m=class{constructor(e,t){this.container=e;this.content=t;this.setupEventListeners(),this.setupNavigationControls(),this.resetTransform()}isDragging=!1;startPan={x:0,y:0};currentPan={x:0,y:0};scale=1;MIN_SCALE=.5;MAX_SCALE=3;cleanups=[];setupEventListeners(){let e=this.onMouseDown.bind(this),t=this.onMouseMove.bind(this),n=this.onMouseUp.bind(this),o=this.onTouchStart.bind(this),r=this.onTouchMove.bind(this),i=this.onTouchEnd.bind(this),s=this.resetTransform.bind(this);this.container.addEventListener("mousedown",e),document.addEventListener("mousemove",t),document.addEventListener("mouseup",n),this.container.addEventListener("touchstart",o,{passive:!1}),document.addEventListener("touchmove",r,{passive:!1}),document.addEventListener("touchend",i),window.addEventListener("resize",s),this.cleanups.push(()=>this.container.removeEventListener("mousedown",e),()=>document.removeEventListener("mousemove",t),()=>document.removeEventListener("mouseup",n),()=>this.container.removeEventListener("touchstart",o),()=>document.removeEventListener("touchmove",r),()=>document.removeEventListener("touchend",i),()=>window.removeEventListener("resize",s))}cleanup(){for(let e of this.cleanups)e()}setupNavigationControls(){let e=document.createElement("div");e.className="mermaid-controls";let t=this.createButton("+",()=>this.zoom(.1)),n=this.createButton("-",()=>this.zoom(-.1)),o=this.createButton("Reset",()=>this.resetTransform());e.appendChild(n),e.appendChild(o),e.appendChild(t),this.container.appendChild(e)}createButton(e,t){let n=document.createElement("button");return n.textContent=e,n.className="mermaid-control-button",n.addEventListener("click",t),window.addCleanup(()=>n.removeEventListener("click",t)),n}onMouseDown(e){e.button===0&&(this.isDragging=!0,this.startPan={x:e.clientX-this.currentPan.x,y:e.clientY-this.currentPan.y},this.container.style.cursor="grabbing")}onMouseMove(e){this.isDragging&&(e.preventDefault(),this.currentPan={x:e.clientX-this.startPan.x,y:e.clientY-this.startPan.y},this.updateTransform())}onMouseUp(){this.isDragging=!1,this.container.style.cursor="grab"}onTouchStart(e){if(e.touches.length!==1)return;this.isDragging=!0;let t=e.touches[0];this.startPan={x:t.clientX-this.currentPan.x,y:t.clientY-this.currentPan.y}}onTouchMove(e){if(!this.isDragging||e.touches.length!==1)return;e.preventDefault();let t=e.touches[0];this.currentPan={x:t.clientX-this.startPan.x,y:t.clientY-this.startPan.y},this.updateTransform()}onTouchEnd(){this.isDragging=!1}zoom(e){let t=Math.min(Math.max(this.scale+e,this.MIN_SCALE),this.MAX_SCALE),n=this.content.getBoundingClientRect(),o=n.width/2,r=n.height/2,i=t-this.scale;this.currentPan.x-=o*i,this.currentPan.y-=r*i,this.scale=t,this.updateTransform()}updateTransform(){this.content.style.transform=`translate(${this.currentPan.x}px, ${this.currentPan.y}px) scale(${this.scale})`}resetTransform(){let t=this.content.querySelector("svg").getBoundingClientRect(),n=t.width/this.scale,o=t.height/this.scale;this.scale=1,this.currentPan={x:(this.container.clientWidth-n)/2,y:(this.container.clientHeight-o)/2},this.updateTransform()}},T=["--secondary","--tertiary","--gray","--light","--lightgray","--highlight","--dark","--darkgray","--codeFont"],y;document.addEventListener("nav",async()=>{let e=document.querySelector(".center").querySelectorAll("code.mermaid");if(e.length===0)return;y||=await import("https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.4.0/mermaid.esm.min.mjs");let t=y.default,n=new WeakMap;for(let r of e)n.set(r,r.innerText);async function o(){for(let s of e){s.removeAttribute("data-processed");let c=n.get(s);c&&(s.innerHTML=c)}let r=T.reduce((s,c)=>(s[c]=window.getComputedStyle(document.documentElement).getPropertyValue(c),s),{}),i=document.documentElement.getAttribute("saved-theme")==="dark";t.initialize({startOnLoad:!1,securityLevel:"loose",theme:i?"dark":"base",themeVariables:{fontFamily:r["--codeFont"],primaryColor:r["--light"],primaryTextColor:r["--darkgray"],primaryBorderColor:r["--tertiary"],lineColor:r["--darkgray"],secondaryColor:r["--secondary"],tertiaryColor:r["--tertiary"],clusterBkg:r["--light"],edgeLabelBackground:r["--highlight"]}}),await t.run({nodes:e})}await o(),document.addEventListener("themechange",o),window.addCleanup(()=>document.removeEventListener("themechange",o));for(let r=0;r<e.length;r++){let v=function(){let g=l.querySelector("#mermaid-space"),h=l.querySelector(".mermaid-content");if(!h)return;f(h);let w=i.querySelector("svg").cloneNode(!0);h.appendChild(w),l.classList.add("active"),g.style.cursor="grab",u=new m(g,h)},M=function(){l.classList.remove("active"),u?.cleanup(),u=null},i=e[r],s=i.parentElement,c=s.querySelector(".clipboard-button"),d=s.querySelector(".expand-button"),p=window.getComputedStyle(c),L=c.offsetWidth+parseFloat(p.marginLeft||"0")+parseFloat(p.marginRight||"0");d.style.right=`calc(${L}px + 0.3rem)`,s.prepend(d);let l=s.querySelector("#mermaid-container");if(!l)return;let u=null;d.addEventListener("click",v),E(l,M),window.addCleanup(()=>{u?.cleanup(),d.removeEventListener("click",v)})}});
+</script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js" type="application/javascript" data-persist="true"></script><script src="../postscript.js" type="module" data-persist="true"></script></html>
